@@ -5,6 +5,7 @@ import ProductGallery from '@/components/ProductGallery';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import WhatsAppInquiryButton from '@/components/WhatsAppInquiryButton';
 import { C, formatPEN, finalPrice } from '@/lib/palette';
+import { calcularAhorro } from '@/lib/ahorro';
 
 export const revalidate = 0;
 
@@ -87,6 +88,12 @@ export default async function ProductPage({ params }) {
                 <span className="text-lg font-semibold">{formatPEN(product.price)}</span>
               )}
             </div>
+
+            {hasDiscount && (
+              <p className="text-xs font-semibold mt-1" style={{ color: C.green }}>
+                Ahorras {formatPEN(calcularAhorro(product))}
+              </p>
+            )}
 
             <p className="text-sm mt-4 leading-relaxed" style={{ color: C.ink, opacity: 0.85, whiteSpace: 'pre-wrap' }}>
               {product.description}
