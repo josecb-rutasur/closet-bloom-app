@@ -101,3 +101,4 @@ en `components/ProductForm.js`.
 - Correr los tests en local: `npm test` (Node 22.7 o superior).
 - Tests: se ejecutan en cada PR con GitHub Actions (workflow CI, job `tests`).
 - Rama: `CB-<n>-<descripcion-corta>` · Commit: `CB-<n> <Verbo> <qué cambia>` · PR: `CB-<n> <título en Jira>`.
+- Acuerdos completos: [docs/acuerdos-de-trabajo.md](docs/acuerdos-de-trabajo.md).
