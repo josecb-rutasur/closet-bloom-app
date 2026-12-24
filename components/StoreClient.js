@@ -8,22 +8,25 @@ import Footer from './Footer';
 import WhatsAppPickerModal from './WhatsAppPickerModal';
 import { C } from '@/lib/palette';
 import { coincideBusqueda } from '@/lib/busqueda';
+import { ordenarPorPrecio } from '@/lib/orden';
 import { PackageOpen } from 'lucide-react';
 
 export default function StoreClient({ products, settings }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('Todo');
   const [activeSize, setActiveSize] = useState('Todo');
+  const [orden, setOrden] = useState('recientes');
 
   const filtered = useMemo(() => {
-    return products.filter((p) => {
+    const visibles = products.filter((p) => {
       const matchesQuery = coincideBusqueda(p.title, query);
       const matchesCategory = category === 'Todo' || p.categories?.name === category;
       const sizes = p.product_sizes?.map((s) => s.sizes?.label) || [];
       const matchesSize = activeSize === 'Todo' || sizes.includes(activeSize);
       return matchesQuery && matchesCategory && matchesSize;
     });
-  }, [products, query, category, activeSize]);
+    return ordenarPorPrecio(visibles, orden);
+  }, [products, query, category, activeSize, orden]);
 
   return (
     <div>
@@ -32,6 +35,19 @@ export default function StoreClient({ products, settings }) {
       <FilterBar category={category} onCategory={setCategory} activeSize={activeSize} onSize={setActiveSize} />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-20 pt-6">
+        <label className="flex items-center justify-end gap-2 text-xs mb-4" style={{ color: C.ink }}>
+          Ordenar por
+          <select
+            value={orden}
+            onChange={(e) => setOrden(e.target.value)}
+            className="rounded-full border px-3 py-1 bg-transparent"
+            style={{ borderColor: C.fog }}
+          >
+            <option value="recientes">Más recientes</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
+          </select>
+        </label>
         {filtered.length === 0 ? (
           <div className="text-center py-20">
             <PackageOpen className="mx-auto mb-3" size={32} color={C.mauve} />
