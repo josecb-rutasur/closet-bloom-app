@@ -89,3 +89,15 @@ en `components/ProductForm.js`.
 - El guardado de un producto (imágenes, colores, tallas) se hace en varios pasos, no en una sola
   transacción. Para un catálogo de este tamaño es suficiente, pero si más adelante quieres que sea
   100% atómico, se puede mover esa lógica a una función de Postgres (`RPC`) — avísame si lo quieres.
+
+## 8. Funciones disponibles
+
+- Buscar prendas sin importar tildes ni mayúsculas.
+- Ver en la ficha cuánto se ahorra en una prenda con descuento.
+- Ordenar el catálogo por precio, considerando el descuento.
+
+## 9. Tests y convenciones
+
+- Correr los tests en local: `npm test` (Node 22.7 o superior).
+- Tests: se ejecutan en cada PR con GitHub Actions (workflow CI, job `tests`).
+- Rama: `CB-<n>-<descripcion-corta>` · Commit: `CB-<n> <Verbo> <qué cambia>` · PR: `CB-<n> <título en Jira>`.
