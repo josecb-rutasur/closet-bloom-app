@@ -7,6 +7,7 @@ import ProductCard from './ProductCard';
 import Footer from './Footer';
 import WhatsAppPickerModal from './WhatsAppPickerModal';
 import { C } from '@/lib/palette';
+import { coincideBusqueda } from '@/lib/busqueda';
 import { PackageOpen } from 'lucide-react';
 
 export default function StoreClient({ products, settings }) {
@@ -16,7 +17,7 @@ export default function StoreClient({ products, settings }) {
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
-      const matchesQuery = p.title.toLowerCase().includes(query.toLowerCase());
+      const matchesQuery = coincideBusqueda(p.title, query);
       const matchesCategory = category === 'Todo' || p.categories?.name === category;
       const sizes = p.product_sizes?.map((s) => s.sizes?.label) || [];
       const matchesSize = activeSize === 'Todo' || sizes.includes(activeSize);
